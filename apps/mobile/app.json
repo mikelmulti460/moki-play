@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Moki",
+    "slug": "moki-android",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": [
+      "android"
+    ],
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.pixyscare.moki",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFBEE",
+        "foregroundImage": "./assets/moki-foreground.png"
+      }
+    },
+    "plugins": [
+      "./plugins/withMokiBluetooth",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraMavenRepos": [
+              "https://jitpack.io"
+            ],
+            "enableMinifyInReleaseBuilds": true,
+            "extraProguardRules": "-assumenosideeffects class android.util.Log { public static int v(...); public static int d(...); public static int i(...); public static int w(...); public static int e(...); }\n-keepclassmembers class expo.modules.mokibluetooth.** { @org.greenrobot.eventbus.Subscribe <methods>; }"
+          }
+        }
+      ],
+      "expo-font",
+      "expo-sqlite",
+      ["expo-camera", { "recordAudioAndroid": false }],
+      "expo-secure-store"
+    ]
+  }
+}

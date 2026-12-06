@@ -1,0 +1,11 @@
+{
+  "platforms": [
+    "android"
+  ],
+  "android": {
+    "modules": [
+      "expo.modules.mokibluetooth.MokiBluetoothModule",
+      "expo.modules.mokibluetooth.MokiLocalModule"
+    ]
+  }
+}
